@@ -8,7 +8,7 @@ import { entities } from './database-entities';
 
 export const ormOptions: DataSourceOptions = {
   type: 'sqlite',
-  database: path.join(__dirname, '../../../../tmp/sqlite.db'),
+  database: path.join(__dirname, '../../../../sqlite.db'),
   entities,
   migrations: [path.join(__dirname, '../../database/migrations/*{.ts,.js}')],
   synchronize: true,
