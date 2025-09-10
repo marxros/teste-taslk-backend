@@ -1,3 +1,5 @@
+import * as path from 'path';
+
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
@@ -9,19 +11,11 @@ import { entities } from '../../config/database/database-entities';
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: async (configService: ConfigService): Promise<any> => ({
-        type: configService.get<string>('DATABASE_TYPE'),
-        host: configService.get<string>('DATABASE_HOST'),
-        port: configService.get<number>('DATABASE_PORT'),
-        username: configService.get<string>('DATABASE_USERNAME'),
-        password: configService.get<string>('DATABASE_PASSWORD'),
-        database: configService.get<string>('DATABASE_NAME'),
+        type: 'sqlite',
         entities,
+        database: path.join(__dirname, '../../../sqlite.db'),
         logging: false,
-        migrations: [__dirname + '/src/database/migrations/*{.ts,.js}'],
-        cli: {
-          migrationsDir: __dirname + 'src/database/migrations',
-        },
-        synchronize: false,
+        synchronize: true,
       }),
     }),
   ],
