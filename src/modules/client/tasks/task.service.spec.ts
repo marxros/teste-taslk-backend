@@ -14,7 +14,7 @@ describe('TaskService', () => {
 
   const mockTask = {
     id: '1',
-    name: 'asdasdasdasda',
+    name: 'Test',
     status: 'PENDING',
     priority: 'MEDIUM',
   };
@@ -26,29 +26,26 @@ describe('TaskService', () => {
         {
           provide: CreateTaskUseCase,
           useValue: {
-            execute: jest.fn().mockResolvedValue({
-              message: 'Task asdasdsadasdasdas sucesso',
-              task: mockTask,
-            }),
+            execute: jest
+              .fn()
+              .mockResolvedValue({
+                message: 'Task criada com sucesso',
+                task: mockTask,
+              }),
           },
         },
         {
           provide: UpdateTaskUseCase,
           useValue: {
-            execute: jest.fn().mockResolvedValue({
-              message: 'Task atualidasdasdasdasdadasdzada com asdasda',
-              task: { ...mockTask, name: 'Updated' },
-            }),
+            execute: jest
+              .fn()
+              .mockResolvedValue({
+                message: 'Task atualizada com sucesso',
+                task: { ...mockTask, name: 'Updated' },
+              }),
           },
         },
         {
-
-
-
-
-
-
-
           provide: ListTasksUseCase,
           useValue: {
             execute: jest
@@ -61,9 +58,7 @@ describe('TaskService', () => {
           useValue: {
             execute: jest
               .fn()
-              .mockResolvedValue({
-                message: 'Task dasdasdasdasdadasdsa com sucesso',
-              }),
+              .mockResolvedValue({ message: 'Task removida com sucesso' }),
           },
         },
       ],
@@ -84,7 +79,7 @@ describe('TaskService', () => {
     const dto = { name: 'Test', status: 'PENDING', priority: 'MEDIUM' };
     const result = await service.create(dto as any);
     expect(result).toEqual({
-      message: 'Task dasdasdasdas com dasdsadasdsa',
+      message: 'Task criada com sucesso',
       task: mockTask,
     });
     expect(createTask.execute).toHaveBeenCalledWith(dto);
@@ -92,13 +87,9 @@ describe('TaskService', () => {
 
   it('should update a task', async () => {
     const dto = { name: 'Updated' };
-
-
-
-    
     const result = await service.update('1', dto as any);
     expect(result).toEqual({
-      message: 'Task dasdasdasdasdsadas com sucesso',
+      message: 'Task atualizada com sucesso',
       task: { ...mockTask, name: 'Updated' },
     });
     expect(updateTask.execute).toHaveBeenCalledWith('1', dto);
@@ -112,7 +103,7 @@ describe('TaskService', () => {
 
   it('should remove a task', async () => {
     const result = await service.remove('1');
-    expect(result).toEqual({ message: 'Task dasdasfasgasfasdff sucesso' });
+    expect(result).toEqual({ message: 'Task removida com sucesso' });
     expect(deleteTask.execute).toHaveBeenCalledWith('1');
   });
 });
