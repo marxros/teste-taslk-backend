@@ -33,10 +33,7 @@ export class UpdateTaskUseCase {
 
       return { message: 'Task atualizada com sucesso', task: updatedTask };
     } catch (error) {
-      throw new HttpException(
-        { message: 'Não foi possível atualizar a task.' },
-        HttpStatus.INTERNAL_SERVER_ERROR,
-      );
+      throw new HttpException({ message: error.message }, error.status);
     }
   }
 }

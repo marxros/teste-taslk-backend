@@ -21,6 +21,12 @@ async function bootstrap() {
 
   app.use(compression());
 
+  app.enableCors({
+    origin: '*',
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  });
+
   await app.listen(process.env.APP_PORT, () => {
     Logger.log(`Listening at http://localhost:${process.env.APP_PORT}`);
   });

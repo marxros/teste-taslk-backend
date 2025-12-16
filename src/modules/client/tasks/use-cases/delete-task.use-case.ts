@@ -1,26 +1,31 @@
-import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
+import {
+  Injectable,
+  HttpException,
+  HttpStatus,
+  NotFoundException,
+} from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { TaskEntity } from '../entities/task.entity';
+import { Repository } from 'typeorm';
 
 @Injectable()
 export class DeleteTaskUseCase {
   constructor(
+    @InjectRepository(TaskEntity)
+    private readonly taskRepo: Repository<TaskEntity>,
   ) {}
 
   async execute(id: string): Promise<{ message: string }> {
-    try {
-      const task = await this.taskRepo.findOne({ where: { id } });
-
-      if (!task) {
-        throw new HttpException('Task não encontrada.', HttpStatus.NOT_FOUND);
-      }
-
-      await this.taskRepo.softDelete(task);
-
-      return { message: 'Task removida com sucesso' };
-    } catch (error) {
-      throw new HttpException(
-        { message: 'Não foi possível remover a task.' },
-        HttpStatus.INTERNAL_SERVER_ERROR,
-      );
+    const task = await this.taskRepo.findOne({ where: { id } });
+    if (!task) {
+      throw new NotFoundException({
+        message: 'Task não encontrada.',
+        statusCode: HttpStatus.NOT_FOUND,
+      });
     }
+
+    await this.taskRepo.softRemove(task);
+
+    return { message: 'Task removida com sucesso' };
   }
 }

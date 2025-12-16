@@ -1,4 +1,4 @@
-import { TaskPriority, TaskStatus } from '../../../interfaces/task.interface';
+import { TaskPriority, TaskStatus } from '../interfaces/task.interface';
 import { IsEnum, IsNotEmpty, IsOptional, IsString } from 'class-validator';
 
 export class CreateTaskDto {
@@ -9,11 +9,6 @@ export class CreateTaskDto {
   @IsString({ message: 'A descrição deve ser uma string.' })
   @IsOptional()
   description?: string;
-
-
-
-
-
 
   @IsEnum(TaskStatus, {
     message: 'Status inválido. Valores permitidos: PENDING, IN_PROGRESS, DONE.',
